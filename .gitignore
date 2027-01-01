@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build & coverage
+dist/
+build/
+coverage/
+
+# Environment (chỉ commit file mẫu)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+playwright-report/
+test-results/
+
+# Uploads local (nếu có)
+uploads/
+
+# File tạm / lock của Office
+~$*
+*.tmp
