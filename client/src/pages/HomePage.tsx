@@ -29,8 +29,7 @@ function HomePage() {
           Cổng chia sẻ game PC hợp pháp
         </h1>
         <p className="mt-3 text-base text-slate-400">
-          Thông tin game, phiên bản và link tải HTTPS kèm mã SHA-256; không lưu trữ file
-          game.
+          Thông tin game, phiên bản và link tải HTTPS kèm mã SHA-256; không lưu trữ file game.
         </p>
       </div>
 
@@ -40,10 +39,7 @@ function HomePage() {
       >
         {healthQuery.isPending ? (
           <div className="flex items-center gap-3" role="status" aria-busy="true">
-            <span
-              aria-hidden="true"
-              className="size-3 animate-pulse rounded-full bg-slate-500"
-            />
+            <span aria-hidden="true" className="size-3 animate-pulse rounded-full bg-slate-500" />
             <div className="space-y-2">
               <div className="h-4 w-40 animate-pulse rounded bg-slate-700" />
               <div className="h-3 w-56 max-w-full animate-pulse rounded bg-slate-800" />
@@ -56,9 +52,7 @@ function HomePage() {
             role="alert"
           >
             <div>
-              <h2 className="text-base font-semibold text-red-400">
-                Lỗi kết nối máy chủ
-              </h2>
+              <h2 className="text-base font-semibold text-red-400">Lỗi kết nối máy chủ</h2>
               <p className="mt-1 text-sm text-slate-400">{errorMessage}</p>
             </div>
             <button

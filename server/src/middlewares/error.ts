@@ -30,11 +30,7 @@ function getHttpStatus(error: unknown): number | undefined {
   return undefined;
 }
 
-function getClientMessage(
-  status: number,
-  errorType: unknown,
-  errorMessage: unknown,
-): string {
+function getClientMessage(status: number, errorType: unknown, errorMessage: unknown): string {
   // Lỗi parse JSON của express.json không trả chi tiết kỹ thuật ra client
   if (status === 400 && errorType === 'entity.parse.failed') {
     return 'Dữ liệu không hợp lệ';
@@ -66,17 +62,14 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, next) => {
   }
 
   const rawStatus = getHttpStatus(error);
-  const status =
-    rawStatus !== undefined && rawStatus >= 400 && rawStatus <= 599 ? rawStatus : 500;
+  const status = rawStatus !== undefined && rawStatus >= 400 && rawStatus <= 599 ? rawStatus : 500;
   const isClientError = status >= 400 && status < 500;
   const errorType = readField(error, 'type');
   const errorMessage = readField(error, 'message');
   const details = readField(error, 'errors');
 
   const body: { message: string; errors?: unknown } = {
-    message: isClientError
-      ? getClientMessage(status, errorType, errorMessage)
-      : 'Lỗi hệ thống',
+    message: isClientError ? getClientMessage(status, errorType, errorMessage) : 'Lỗi hệ thống',
   };
 
   if (Array.isArray(details)) {

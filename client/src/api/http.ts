@@ -101,10 +101,7 @@ export async function http<T>(path: string, options: RequestInit = {}): Promise<
       credentials: 'include',
     });
   } catch {
-    throw new ApiError(
-      'Không thể kết nối đến máy chủ. Vui lòng kiểm tra lại kết nối.',
-      0,
-    );
+    throw new ApiError('Không thể kết nối đến máy chủ. Vui lòng kiểm tra lại kết nối.', 0);
   }
 
   if (response.status === 204 || response.status === 205) {
@@ -113,11 +110,7 @@ export async function http<T>(path: string, options: RequestInit = {}): Promise<
 
   if (!response.ok) {
     const { message, errors } = await parseErrorBody(response);
-    throw new ApiError(
-      message ?? getFallbackMessage(response.status),
-      response.status,
-      errors,
-    );
+    throw new ApiError(message ?? getFallbackMessage(response.status), response.status, errors);
   }
 
   try {
